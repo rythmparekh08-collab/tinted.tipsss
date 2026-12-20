@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal 🔐 | Tinted Tipss Management Dashboard</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>🔐</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=MonteCarlo&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    /* Admin Portal Specific Styles */
+    .admin-body {
+      background-color: #faf5f6;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      color: var(--dark-text);
+    }
+
+    /* Login Lock Screen */
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: radial-gradient(circle at 50% 30%, rgba(250, 209, 216, 0.4) 0%, transparent 60%), #faf5f6;
+    }
+    .login-card {
+      background: #ffffff;
+      border: 1.5px solid var(--blush-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-luxe);
+      max-width: 440px;
+      width: 100%;
+      padding: 3rem 2.5rem;
+      text-align: center;
+      position: relative;
+    }
+    .login-icon-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blush-100), var(--lavender-100));
+      border: 1.5px solid var(--blush-300);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 1.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+    .login-title {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      color: var(--cherry-800);
+      margin-bottom: 0.35rem;
+    }
+    .login-sub {
+      font-size: 0.88rem;
+      color: var(--muted-text);
+      margin-bottom: 2rem;
+    }
+
+    /* Admin Navigation */
+    .admin-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--blush-200);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-soft);
+    }
+    .admin-header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .admin-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .admin-portal-pill {
+      background: var(--blush-100);
+      color: var(--cherry-800);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid var(--blush-300);
+      letter-spacing: 0.5px;
+    }
+
+    /* Admin Container */
+    .admin-main-wrap {
+      max-width: 1360px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.5rem;
+    }
+
+    /* Metric Stat Cards */
+    .admin-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .kpi-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--blush-200);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--cherry-700), var(--blush-400));
+    }
+    .kpi-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+    }
+    .kpi-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted-text);
+    }
+    .kpi-icon-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--blush-50);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    .kpi-value {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--cherry-800);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .kpi-subtext {
+      font-size: 0.78rem;
+      color: var(--rose-gold-dark);
+      font-weight: 600;
+    }
+
+    /* Tabs Bar */
+    .admin-tabs-nav {
+      display: flex;
+      gap: 0.75rem;
+      border-bottom: 1.5px solid var(--blush-200);
+      margin-bottom: 1.75rem;
+      overflow-x: auto;
+    }
+    .admin-nav-tab {
+      padding: 0.85rem 1.6rem;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--muted-text);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .admin-nav-tab:hover {
+      color: var(--cherry-800);
+    }
+    .admin-nav-tab.active {
+      color: var(--cherry-800);
+      font-weight: 700;
+    }
+    .admin-nav-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--cherry-800);
+      border-radius: 3px 3px 0 0;
+    }
+    .tab-badge {
+      background: var(--blush-100);
+      color: var(--cherry-800);
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+    }
+
+    /* Panel Content */
+    .admin-panel {
+      display: none;
+    }
+    .admin-panel.active {
+      display: block;
+    }
+
+    /* Table & Actions Header */
+    .table-control-header {
+      background: #ffffff;
+      border: 1px solid var(--blush-200);
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--cream);
+      border: 1.5px solid var(--blush-200);
+      border-radius: var(--radius-full);
+      padding: 0.45rem 1rem;
+      width: 320px;
+    }
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 0.88rem;
+      width: 100%;
+    }
+
+    /* Data Table */
+    .data-table-card {
+      background: #ffffff;
+      border: 1px solid var(--blush-200);
+      border-top: none;
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      overflow-x: auto;
+      box-shadow: var(--shadow-card);
+    }
+    table.admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+    table.admin-table th {
+      background: var(--nude-50);
+      color: var(--dark-text);
+      padding: 1rem 1.25rem;
+      font-weight: 700;
+      border-bottom: 1.5px solid var(--blush-200);
+      white-space: nowrap;
+    }
+    table.admin-table td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--blush-100);
+      vertical-align: middle;
+    }
+    table.admin-table tr:hover {
+      background-color: var(--blush-50);
+    }
+
+    /* Badges */
+    .status-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .status-pending {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+    .status-confirmed {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+    .status-completed {
+      background: #e0e7ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+    }
+    .status-cancelled {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .btn-action-icon {
+      background: #ffffff;
+      border: 1px solid var(--blush-300);
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--cherry-800);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+    .btn-action-icon:hover {
+      background: var(--cherry-800);
+      color: #ffffff;
+      border-color: var(--cherry-800);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .admin-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .admin-kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .table-control-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .search-box {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body class="admin-body">
+
+  <!-- ==========================================================================
+       AUTHENTICATION LOCK SCREEN
+       ========================================================================== -->
+  <div id="admin-login-screen" class="login-container">
+    <div class="login-card">
+      <div class="washi-tape washi-tape-gold"></div>
+      <div style="position:relative; width:80px; height:80px; margin:0 auto 1.25rem;">
+        <img src="assets/images/brand-avatar.png" alt="Tinted Tipss" style="width:80px; height:80px; border-radius:50%; object-fit:cover; border:2px solid var(--rose-gold-dark); box-shadow:var(--shadow-soft);" />
+        <span style="position:absolute; bottom:-4px; right:-4px; background:var(--cherry-800); color:#fff; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.8rem; border:2px solid #fff;">🔐</span>
+      </div>
+      <h2 class="login-title">Tinted Tipss Admin</h2>
+      <p class="login-sub">Artist & Management Portal • Krupa Solanki</p>
+
+      <form id="admin-login-form" onsubmit="return false;">
+        <div class="form-group" style="text-align:left; margin-bottom:1.25rem;">
+          <label class="form-label" for="login-username">Username</label>
+          <input id="login-username" type="text" class="form-input" placeholder="Enter username" autocomplete="username" required />
+        </div>
+
+        <div class="form-group" style="text-align:left; margin-bottom:1.5rem;">
+          <div style="display:flex; justify-content:space-between;">
+            <label class="form-label" for="login-password">Password</label>
+            <span id="toggle-pwd-btn" style="font-size:0.75rem; color:var(--cherry-700); cursor:pointer; font-weight:600;">Show</span>
+          </div>
+          <input id="login-password" type="password" class="form-input" placeholder="Enter password" autocomplete="current-password" required />
+        </div>
+
+        <div id="login-error-msg" style="display:none; background:#fee2e2; border:1px solid #fecaca; color:#991b1b; padding:0.6rem; border-radius:8px; font-size:0.82rem; margin-bottom:1.25rem;">
+          Incorrect username or password. Please try again!
+        </div>
+
+        <button id="btn-login-submit" class="btn-primary-coquette" style="width:100%; margin-bottom:1rem;">
+          Unlock Artist Portal ✨
+        </button>
+
+        <div style="margin-top:1.5rem;">
+          <a href="index.html" style="color:var(--muted-text); text-decoration:none; font-size:0.85rem;">
+            ← Return to Public Storefront
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       PROTECTED ADMIN MANAGEMENT DASHBOARD
+       ========================================================================== -->
+  <div id="admin-dashboard-screen" style="display:none;">
+    <!-- Top Nav Header -->
+    <header class="admin-header">
+      <div class="admin-header-inner">
+        <div class="admin-brand-group">
+          <a href="index.html" style="text-decoration:none;" title="View Storefront">
+            <span class="brand-logo-text" style="font-size:2.2rem; color:var(--cherry-800);">Tinted Tipss</span>
+          </a>
+          <span class="admin-portal-pill">Artist Atelier Portal</span>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:1.25rem;">
+          <a href="index.html" target="_blank" class="btn-action-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+            Live Storefront
+          </a>
+
+          <div style="display:flex; align-items:center; gap:0.5rem; padding:0.25rem 0.75rem 0.25rem 0.35rem; background:var(--blush-100); border-radius:var(--radius-full); border:1px solid var(--blush-200);">
+            <img src="assets/images/brand-avatar.png" alt="Krupa Solanki" style="width:28px; height:28px; border-radius:50%; object-fit:cover; border:1px solid var(--rose-gold-dark);" />
+            <span style="font-size:0.85rem; font-weight:700; color:var(--cherry-800);">Krupa Solanki</span>
+          </div>
+
+          <button id="btn-admin-logout" class="btn-action-icon" style="color:#b91c1c; border-color:#fca5a5;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+            Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main-wrap">
+      <!-- KPI Overview Cards -->
+      <div class="admin-kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Registered Customers</span>
+            <div class="kpi-icon-badge">👥</div>
+          </div>
+          <div id="kpi-total-customers" class="kpi-value">6</div>
+          <div class="kpi-subtext">✨ Saved sizing profiles & contacts</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Total Appointments</span>
+            <div class="kpi-icon-badge">📅</div>
+          </div>
+          <div id="kpi-total-appointments" class="kpi-value">5</div>
+          <div class="kpi-subtext">🌸 3 pending confirmation</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Press-On Bundle Deals</span>
+            <div class="kpi-icon-badge">🛍️</div>
+          </div>
+          <div id="kpi-total-orders" class="kpi-value">8</div>
+          <div class="kpi-subtext">🎀 1 for ₹250 | 2 for ₹450 | 3 for ₹700</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Active Studio Services</span>
+            <div class="kpi-icon-badge">💅</div>
+          </div>
+          <div class="kpi-value">₹199+</div>
+          <div class="kpi-subtext">Gel: ₹199 | Temp: ₹299 | Acrylic: ₹499</div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="admin-tabs-nav">
+        <button class="admin-nav-tab active" data-tab="appointments">
+          <span>📅 Appointment List</span>
+          <span id="tab-badge-appts" class="tab-badge">5</span>
+        </button>
+
+        <button class="admin-nav-tab" data-tab="customers">
+          <span>👥 Registered Customers</span>
+          <span id="tab-badge-custs" class="tab-badge">6</span>
+        </button>
+
+        <button class="admin-nav-tab" data-tab="orders">
+          <span>🛍️ Press-On Orders & Bundles</span>
+          <span class="tab-badge">8</span>
+        </button>
+
+        <button class="admin-nav-tab" data-tab="pricing">
+          <span>💵 Service Rates & Menu</span>
+        </button>
+      </div>
+
+      <!-- ======================================================================
+           TAB 1: APPOINTMENT LIST
+           ====================================================================== -->
+      <div id="panel-appointments" class="admin-panel active">
+        <div class="table-control-header">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="search-appts" type="text" placeholder="Search appointments by name or service..." />
+          </div>
+
+          <div style="display:flex; gap:0.75rem; align-items:center;">
+            <select id="filter-appt-status" class="form-select" style="padding:0.45rem 1rem; font-size:0.85rem; width:auto;">
+              <option value="all">All Statuses</option>
+              <option value="Pending Confirmation">Pending Confirmation</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+
+            <button id="btn-add-appt-modal" class="btn-primary-coquette" style="padding:0.55rem 1.25rem; font-size:0.85rem;">
+              + New Appointment
+            </button>
+          </div>
+        </div>
+
+        <div class="data-table-card">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Appt ID</th>
+                <th>Client Name</th>
+                <th>WhatsApp Phone</th>
+                <th>Service & Rate</th>
+                <th>Date & Slot</th>
+                <th>Shape / Length</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="appts-table-body">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ======================================================================
+           TAB 2: REGISTERED CUSTOMERS LIST
+           ====================================================================== -->
+      <div id="panel-customers" class="admin-panel">
+        <div class="table-control-header">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="search-customers" type="text" placeholder="Search customers by name, phone or location..." />
+          </div>
+
+          <button id="btn-add-customer-modal" class="btn-primary-coquette" style="padding:0.55rem 1.25rem; font-size:0.85rem;">
+            + Register New Client
+          </button>
+        </div>
+
+        <div class="data-table-card">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Customer ID</th>
+                <th>Client Name</th>
+                <th>WhatsApp Contact</th>
+                <th>Location</th>
+                <th>Saved Sizing Profile</th>
+                <th>Appts / Orders</th>
+                <th>Joined Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="customers-table-body">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ======================================================================
+           TAB 3: PRESS-ON ORDERS & BUNDLES
+           ====================================================================== -->
+      <div id="panel-orders" class="admin-panel">
+        <div class="table-control-header">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="search-orders" type="text" placeholder="Search orders by customer or ID..." />
+          </div>
+
+          <div style="font-size:0.85rem; font-weight:700; color:var(--cherry-800);">
+            🎀 Active Bundle Tier: 1 for ₹250 | 2 for ₹450 | 3 for ₹700
+          </div>
+        </div>
+
+        <div class="data-table-card">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer Name</th>
+                <th>Bundle Offer</th>
+                <th>Sets Breakdown</th>
+                <th>Amount (₹)</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ======================================================================
+           TAB 4: SERVICE RATES & MENU
+           ====================================================================== -->
+      <div id="panel-pricing" class="admin-panel">
+        <div style="background:#ffffff; border-radius:var(--radius-md); border:1px solid var(--blush-200); padding:2rem; box-shadow:var(--shadow-card);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:1px dashed var(--blush-200);">
+            <div>
+              <h3 style="font-family:var(--font-serif); font-size:1.6rem; color:var(--cherry-800);">Live Price Configuration</h3>
+              <p style="font-size:0.85rem; color:var(--muted-text);">Current rates displayed on public website and booking forms</p>
+            </div>
+            <span class="status-badge-pill status-confirmed">✓ Synchronized</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem;">
+            <!-- Press-Ons -->
+            <div style="background:var(--blush-50); border:1px solid var(--blush-200); border-radius:12px; padding:1.5rem;">
+              <h4 style="font-family:var(--font-serif); font-size:1.25rem; color:var(--cherry-800); margin-bottom:1rem;">🎀 Press-On Nails Bundle Matrix</h4>
+              <div style="display:flex; flex-direction:column; gap:0.75rem; font-size:0.9rem;">
+                <div style="display:flex; justify-content:space-between; padding-bottom:0.5rem; border-bottom:1px solid var(--blush-200);">
+                  <span>1 Pair Press-Ons:</span>
+                  <strong style="color:var(--cherry-800);">₹250</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; padding-bottom:0.5rem; border-bottom:1px solid var(--blush-200);">
+                  <span>2 Pairs Bundle:</span>
+                  <strong style="color:var(--cherry-800);">₹450 (Save ₹50)</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; padding-bottom:0.5rem; border-bottom:1px solid var(--blush-200);">
+                  <span>3 Pairs Value Bundle:</span>
+                  <strong style="color:var(--cherry-800);">₹700 (Save ₹50 more)</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                  <span>Complimentary Prep Kit:</span>
+                  <strong style="color:green;">Included Free ($0)</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- In-Studio Services -->
+            <div style="background:var(--nude-50); border:1px solid var(--nude-200); border-radius:12px; padding:1.5rem;">
+              <h4 style="font-family:var(--font-serif); font-size:1.25rem; color:var(--cherry-800); margin-bottom:1rem;">💅 In-Studio Salon Rates</h4>
+              <div style="display:flex; flex-direction:column; gap:0.75rem; font-size:0.9rem;">
+                <div style="display:flex; justify-content:space-between; padding-bottom:0.5rem; border-bottom:1px solid var(--nude-200);">
+                  <span>Gel Polish on Natural Nails:</span>
+                  <strong style="color:var(--cherry-800);">₹199</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; padding-bottom:0.5rem; border-bottom:1px solid var(--nude-200);">
+                  <span>Temporary Soft Extensions:</span>
+                  <strong style="color:var(--cherry-800);">₹299</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; padding-bottom:0.5rem; border-bottom:1px solid var(--nude-200);">
+                  <span>Full Set Acrylic Extensions:</span>
+                  <strong style="color:var(--cherry-800);">₹499</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                  <span>Coquette 3D Bows Art / Chrome Add-on:</span>
+                  <strong style="color:var(--cherry-800);">₹99</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL: ADD NEW APPOINTMENT
+       ========================================================================== -->
+  <div id="modal-add-appt" class="modal-overlay">
+    <div class="modal-dialog" style="max-width:560px;">
+      <button class="modal-close-btn" onclick="document.getElementById('modal-add-appt').classList.remove('open')">✕</button>
+      <div style="padding:2.5rem 2rem;">
+        <h3 style="font-family:var(--font-serif); font-size:1.6rem; color:var(--cherry-800); margin-bottom:0.5rem;">+ New Studio Appointment</h3>
+        <p style="font-size:0.85rem; color:var(--muted-text); margin-bottom:1.5rem;">Record a walk-in, phone, or Instagram client booking</p>
+
+        <form id="form-new-appt" onsubmit="return false;">
+          <div class="form-group">
+            <label class="form-label">Client Name *</label>
+            <input id="new-appt-name" type="text" class="form-input" placeholder="e.g. Ananya Mehra" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">WhatsApp Phone *</label>
+            <input id="new-appt-phone" type="tel" class="form-input" placeholder="+91 98765 43210" required />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Service & Rate</label>
+              <select id="new-appt-service" class="form-select">
+                <option value="Gel Polish on Natural Nails (₹199)">Gel Polish on Natural Nails (₹199)</option>
+                <option value="Temporary Soft Extensions (₹299)">Temporary Soft Extensions (₹299)</option>
+                <option value="Full Set Acrylic Extensions (₹499)">Full Set Acrylic Extensions (₹499)</option>
+                <option value="Coquette 3D Bows & Charms Art (₹99+)">Coquette 3D Bows & Charms Art (₹99+)</option>
+                <option value="Glazed Chrome Finish (₹99)">Glazed Chrome Finish (₹99)</option>
+                <option value="Safe Gel Removal & Keratin Care (₹99)">Safe Gel Removal & Keratin Care (₹99)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Status</label>
+              <select id="new-appt-status" class="form-select">
+                <option value="Pending Confirmation">Pending Confirmation</option>
+                <option value="Confirmed" selected>Confirmed</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Date</label>
+              <input id="new-appt-date" type="date" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Time Slot</label>
+              <select id="new-appt-time" class="form-select">
+                <option value="11:30 AM Morning Slot">11:30 AM Morning</option>
+                <option value="02:30 PM Afternoon Slot" selected>02:30 PM Afternoon</option>
+                <option value="05:30 PM Evening Slot">05:30 PM Evening</option>
+                <option value="07:30 PM Twilight Slot">07:30 PM Twilight</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Preferred Shape</label>
+              <select id="new-appt-shape" class="form-select">
+                <option value="Almond" selected>Almond</option>
+                <option value="Square">Square</option>
+                <option value="Coffin">Coffin</option>
+                <option value="Oval">Oval</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Length</label>
+              <select id="new-appt-length" class="form-select">
+                <option value="Short">Short</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Long">Long</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="btn-save-new-appt" class="btn-primary-coquette" style="width:100%; margin-top:1rem;">
+            Save & Add to Appointment List 🌸
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL: REGISTER NEW CLIENT
+       ========================================================================== -->
+  <div id="modal-add-cust" class="modal-overlay">
+    <div class="modal-dialog" style="max-width:520px;">
+      <button class="modal-close-btn" onclick="document.getElementById('modal-add-cust').classList.remove('open')">✕</button>
+      <div style="padding:2.5rem 2rem;">
+        <h3 style="font-family:var(--font-serif); font-size:1.6rem; color:var(--cherry-800); margin-bottom:0.5rem;">+ Register New Client</h3>
+        <p style="font-size:0.85rem; color:var(--muted-text); margin-bottom:1.5rem;">Add client profile with their custom nail measurements</p>
+
+        <form id="form-new-cust" onsubmit="return false;">
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input id="new-cust-name" type="text" class="form-input" placeholder="e.g. Simran Khurana" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">WhatsApp Phone *</label>
+            <input id="new-cust-phone" type="tel" class="form-input" placeholder="+91 98765 43210" required />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Location / City</label>
+              <input id="new-cust-location" type="text" class="form-input" placeholder="e.g. Kandivali West, Mumbai" value="Mumbai" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nail Sizing Profile</label>
+              <select id="new-cust-sizing" class="form-select">
+                <option value="Size S (15-8mm)">Size S (Small)</option>
+                <option value="Size M (16-9mm)" selected>Size M (Medium)</option>
+                <option value="Size L (18-10mm)">Size L (Large)</option>
+                <option value="Size XS (14-8mm)">Size XS (Petite)</option>
+                <option value="Custom MM">Custom MM</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="btn-save-new-cust" class="btn-primary-coquette" style="width:100%; margin-top:1rem;">
+            Register Client Profile 👥
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ==========================================================================
+       ADMIN PORTAL LOGIC SCRIPT
+       ========================================================================== -->
+  <script>
+    (function() {
+      // Safe storage
+      const safeStore = {
+        get(key, fallback) {
+          try {
+            const item = localStorage.getItem(key);
+            return item ? JSON.parse(item) : fallback;
+          } catch(e) {
+            return fallback;
+          }
+        },
+        set(key, val) {
+          try {
+            localStorage.setItem(key, JSON.stringify(val));
+          } catch(e) {}
+        }
+      };
+
+      // Default Initial Datasets if none exist
+      const INITIAL_CUSTOMERS = [
+        { id: "CUST-101", name: "Rhea Sharma", phone: "+91 98201 12345", location: "Kandivali West, Mumbai", sizing: "Size M (16-9mm)", appointmentsCount: 3, ordersCount: 2, joinedDate: "12 Oct 2026" },
+        { id: "CUST-102", name: "Tanya Mehta", phone: "+91 98205 67890", location: "Juhu, Mumbai", sizing: "Size S (15-8mm)", appointmentsCount: 1, ordersCount: 3, joinedDate: "15 Oct 2026" },
+        { id: "CUST-103", name: "Dr. Alisha Kapadia", phone: "+91 98199 45678", location: "Colaba, Mumbai", sizing: "Size M (16-9mm)", appointmentsCount: 2, ordersCount: 4, joinedDate: "18 Oct 2026" },
+        { id: "CUST-104", name: "Pooja Vora", phone: "+91 98330 98765", location: "South Mumbai", sizing: "Custom (17-13-14-12-10mm)", appointmentsCount: 2, ordersCount: 1, joinedDate: "20 Oct 2026" },
+        { id: "CUST-105", name: "Meera Dave", phone: "+91 98210 23456", location: "Worli, Mumbai", sizing: "Size M (16-9mm)", appointmentsCount: 1, ordersCount: 2, joinedDate: "22 Oct 2026" },
+        { id: "CUST-106", name: "Kavya Patel", phone: "+91 98200 87654", location: "Khar West, Mumbai", sizing: "Size S (15-8mm)", appointmentsCount: 1, ordersCount: 1, joinedDate: "24 Oct 2026" }
+      ];
+
+      const INITIAL_APPOINTMENTS = [
+        { id: "APT-1048", clientName: "Rhea Sharma", phone: "+91 98201 12345", service: "Temporary Soft Extensions (₹299)", date: "28 Oct 2026", time: "02:30 PM", shape: "Almond", length: "Medium", status: "Confirmed", createdAt: "24 Oct 2026" },
+        { id: "APT-1049", clientName: "Pooja Vora", phone: "+91 98330 98765", service: "Full Set Acrylic Extensions (₹499)", date: "29 Oct 2026", time: "05:30 PM", shape: "Almond", length: "Long", status: "Confirmed", createdAt: "25 Oct 2026" },
+        { id: "APT-1050", clientName: "Dr. Alisha Kapadia", phone: "+91 98199 45678", service: "Gel Polish on Natural Nails (₹199)", date: "30 Oct 2026", time: "11:30 AM", shape: "Oval", length: "Short", status: "Pending Confirmation", createdAt: "26 Oct 2026" },
+        { id: "APT-1051", clientName: "Tanya Mehta", phone: "+91 98205 67890", service: "Coquette 3D Bows & Charms Art (₹99+)", date: "31 Oct 2026", time: "04:00 PM", shape: "Almond", length: "Medium", status: "Pending Confirmation", createdAt: "26 Oct 2026" },
+        { id: "APT-1045", clientName: "Meera Dave", phone: "+91 98210 23456", service: "Temporary Soft Extensions (₹299)", date: "22 Oct 2026", time: "02:30 PM", shape: "Almond", length: "Medium", status: "Completed", createdAt: "20 Oct 2026" }
+      ];
+
+      const INITIAL_ORDERS = [
+        { id: "ORD-901", customerName: "Tanya Mehta", bundle: "2 Pairs Combo (₹450)", items: "Glazed Silver French + Sweet Nude Tea", amount: 450, date: "25 Oct 2026", status: "Crafting Set" },
+        { id: "ORD-902", customerName: "Dr. Alisha Kapadia", bundle: "3 Pairs Bundle (₹700)", items: "Coquette Bows + Cherry Wine + Aura Funky", amount: 700, date: "24 Oct 2026", status: "Dispatched" },
+        { id: "ORD-903", customerName: "Rhea Sharma", bundle: "1 Pair (₹250)", items: "Coquette Pearl & Ribbon Dream", amount: 250, date: "23 Oct 2026", status: "Delivered" },
+        { id: "ORD-904", customerName: "Simran Khurana", bundle: "2 Pairs Combo (₹450)", items: "Glazed Chrome + Rose Quartz", amount: 450, date: "22 Oct 2026", status: "Delivered" },
+        { id: "ORD-905", customerName: "Ananya Mehra", bundle: "3 Pairs Bundle (₹700)", items: "3x Custom Almond Sets", amount: 700, date: "21 Oct 2026", status: "Delivered" },
+        { id: "ORD-906", customerName: "Kavya Patel", bundle: "1 Pair (₹250)", items: "Sweet Nude Tea & Mini Bows", amount: 250, date: "20 Oct 2026", status: "Delivered" },
+        { id: "ORD-907", customerName: "Meera Dave", bundle: "2 Pairs Combo (₹450)", items: "Bespoke Royal Bridal + Cherry Wine", amount: 450, date: "19 Oct 2026", status: "Delivered" },
+        { id: "ORD-908", customerName: "Pooja Vora", bundle: "1 Pair (₹250)", items: "Coquette Pearl & Ribbon Dream", amount: 250, date: "18 Oct 2026", status: "Delivered" }
+      ];
+
+      let customers = safeStore.get('tinted_tipss_customers', INITIAL_CUSTOMERS);
+      let appointments = safeStore.get('tinted_tipss_appointments', INITIAL_APPOINTMENTS);
+      let orders = safeStore.get('tinted_tipss_orders', INITIAL_ORDERS);
+
+      // Save defaults if not already present
+      if (!localStorage.getItem('tinted_tipss_customers')) safeStore.set('tinted_tipss_customers', customers);
+      if (!localStorage.getItem('tinted_tipss_appointments')) safeStore.set('tinted_tipss_appointments', appointments);
+      if (!localStorage.getItem('tinted_tipss_orders')) safeStore.set('tinted_tipss_orders', orders);
+
+      // Check Authentication
+      const loginScreen = document.getElementById('admin-login-screen');
+      const dashScreen = document.getElementById('admin-dashboard-screen');
+      const isAuth = sessionStorage.getItem('tinted_admin_auth') === 'true';
+
+      function showDashboard() {
+        loginScreen.style.display = 'none';
+        dashScreen.style.display = 'block';
+        renderAll();
+      }
+
+      function showLogin() {
+        loginScreen.style.display = 'flex';
+        dashScreen.style.display = 'none';
+      }
+
+      if (isAuth) {
+        showDashboard();
+      } else {
+        showLogin();
+      }
+
+      // Password Toggle
+      const toggleBtn = document.getElementById('toggle-pwd-btn');
+      const pwdInput = document.getElementById('login-password');
+      if (toggleBtn && pwdInput) {
+        toggleBtn.addEventListener('click', () => {
+          if (pwdInput.type === 'password') {
+            pwdInput.type = 'text';
+            toggleBtn.textContent = 'Hide';
+          } else {
+            pwdInput.type = 'password';
+            toggleBtn.textContent = 'Show';
+          }
+        });
+      }
+
+      // Login Handler
+      document.getElementById('btn-login-submit')?.addEventListener('click', () => {
+        const username = document.getElementById('login-username').value.trim().toLowerCase();
+        const pwd = document.getElementById('login-password').value.trim();
+        const errorEl = document.getElementById('login-error-msg');
+
+        // Valid usernames: krupa, admin
+        // Valid passwords: tintedtips@2026, admin123
+        if ((username === 'krupa' || username === 'admin') && (pwd === 'tintedtips@2026' || pwd === 'admin123')) {
+          sessionStorage.setItem('tinted_admin_auth', 'true');
+          errorEl.style.display = 'none';
+          showToast('Welcome back, Krupa! 🎀');
+          showDashboard();
+        } else {
+          errorEl.style.display = 'block';
+        }
+      });
+
+      // Logout Handler
+      document.getElementById('btn-admin-logout')?.addEventListener('click', () => {
+        sessionStorage.removeItem('tinted_admin_auth');
+        showToast('Logged out successfully');
+        showLogin();
+      });
+
+      // Tab Navigation
+      document.querySelectorAll('.admin-nav-tab').forEach(tab => {
+        tab.addEventListener('click', (e) => {
+          document.querySelectorAll('.admin-nav-tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+          
+          const target = tab.dataset.tab;
+          tab.classList.add('active');
+          const panel = document.getElementById('panel-' + target);
+          if (panel) panel.classList.add('active');
+        });
+      });
+
+      // RENDERERS
+      function renderAll() {
+        renderKPIs();
+        renderAppointments();
+        renderCustomers();
+        renderOrders();
+      }
+
+      function renderKPIs() {
+        document.getElementById('kpi-total-customers').textContent = customers.length;
+        document.getElementById('kpi-total-appointments').textContent = appointments.length;
+        document.getElementById('kpi-total-orders').textContent = orders.length;
+
+        document.getElementById('tab-badge-appts').textContent = appointments.length;
+        document.getElementById('tab-badge-custs').textContent = customers.length;
+      }
+
+      function getStatusClass(status) {
+        if (status.includes('Confirmed')) return 'status-confirmed';
+        if (status.includes('Pending')) return 'status-pending';
+        if (status.includes('Completed') || status.includes('Delivered')) return 'status-completed';
+        return 'status-cancelled';
+      }
+
+      function renderAppointments() {
+        const tbody = document.getElementById('appts-table-body');
+        if (!tbody) return;
+
+        const searchTerm = (document.getElementById('search-appts')?.value || '').toLowerCase();
+        const statusFilter = document.getElementById('filter-appt-status')?.value || 'all';
+
+        const filtered = appointments.filter(a => {
+          const matchSearch = a.clientName.toLowerCase().includes(searchTerm) || a.service.toLowerCase().includes(searchTerm) || a.phone.includes(searchTerm);
+          const matchStatus = statusFilter === 'all' || a.status === statusFilter;
+          return matchSearch && matchStatus;
+        });
+
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:2rem; color:var(--muted-text);">No appointments matching criteria.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(a => {
+          const cleanPhone = a.phone.replace(/[^0-9]/g, '');
+          const waConfirmMsg = `Hi ${a.clientName}! 🌸 Krupa here from Tinted Tipss (Kandivali West). Your appointment for "${a.service}" on ${a.date} at ${a.time} is CONFIRMED! Looking forward to styling your nails ✨`;
+          const waLink = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(waConfirmMsg)}`;
+
+          return `
+            <tr>
+              <td><strong style="color:var(--cherry-800);">${a.id}</strong></td>
+              <td>
+                <div style="font-weight:700; color:var(--dark-text);">${a.clientName}</div>
+                <div style="font-size:0.75rem; color:var(--muted-text);">Booked: ${a.createdAt || 'Recent'}</div>
+              </td>
+              <td>
+                <a href="${waLink}" target="_blank" style="color:var(--cherry-700); text-decoration:none; font-weight:600; display:inline-flex; align-items:center; gap:0.35rem;">
+                  <span>💬 ${a.phone}</span>
+                </a>
+              </td>
+              <td><span style="font-weight:600; color:var(--dark-text);">${a.service}</span></td>
+              <td>
+                <div style="font-weight:700;">📅 ${a.date}</div>
+                <div style="font-size:0.75rem; color:var(--muted-text);">⏰ ${a.time}</div>
+              </td>
+              <td>${a.shape || 'Almond'}, ${a.length || 'Medium'}</td>
+              <td>
+                <select class="customizer-select status-dropdown" data-id="${a.id}" style="font-size:0.75rem; padding:0.25rem 0.5rem; font-weight:700;">
+                  <option value="Pending Confirmation" ${a.status === 'Pending Confirmation' ? 'selected' : ''}>⏳ Pending</option>
+                  <option value="Confirmed" ${a.status === 'Confirmed' ? 'selected' : ''}>✅ Confirmed</option>
+                  <option value="Completed" ${a.status === 'Completed' ? 'selected' : ''}>🎉 Completed</option>
+                  <option value="Cancelled" ${a.status === 'Cancelled' ? 'selected' : ''}>❌ Cancelled</option>
+                </select>
+              </td>
+              <td>
+                <div style="display:flex; gap:0.4rem;">
+                  <a href="${waLink}" target="_blank" class="btn-action-icon" title="Confirm on WhatsApp" style="background:#25D366; color:#fff; border-color:#25D366;">
+                    WhatsApp
+                  </a>
+                  <button class="btn-action-icon btn-del-appt" data-id="${a.id}" title="Remove" style="color:#b91c1c;">
+                    ✕
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderCustomers() {
+        const tbody = document.getElementById('customers-table-body');
+        if (!tbody) return;
+
+        const term = (document.getElementById('search-customers')?.value || '').toLowerCase();
+        const filtered = customers.filter(c => c.name.toLowerCase().includes(term) || c.phone.includes(term) || c.location.toLowerCase().includes(term));
+
+        tbody.innerHTML = filtered.map(c => {
+          const cleanPhone = c.phone.replace(/[^0-9]/g, '');
+          const waLink = `https://wa.me/${cleanPhone}?text=Hi%20${encodeURIComponent(c.name)}!%20Krupa%20from%20Tinted%20Tipss%20here%20🌸`;
+
+          return `
+            <tr>
+              <td><span style="font-weight:700; color:var(--cherry-800);">${c.id}</span></td>
+              <td>
+                <div style="display:flex; align-items:center; gap:0.65rem;">
+                  <div style="width:32px; height:32px; border-radius:50%; background:var(--blush-200); color:var(--cherry-800); font-weight:700; display:flex; align-items:center; justify-content:center;">
+                    ${c.name.charAt(0)}
+                  </div>
+                  <strong style="color:var(--dark-text);">${c.name}</strong>
+                </div>
+              </td>
+              <td>
+                <a href="${waLink}" target="_blank" style="color:var(--cherry-700); text-decoration:none; font-weight:600;">
+                  💬 ${c.phone}
+                </a>
+              </td>
+              <td>📍 ${c.location}</td>
+              <td><span style="background:var(--blush-100); padding:2px 8px; border-radius:99px; font-weight:600; font-size:0.78rem; color:var(--cherry-800);">${c.sizing}</span></td>
+              <td>
+                <span style="font-weight:700;">${c.appointmentsCount} appt(s)</span> • ${c.ordersCount} order(s)
+              </td>
+              <td style="color:var(--muted-text); font-size:0.8rem;">${c.joinedDate}</td>
+              <td>
+                <a href="${waLink}" target="_blank" class="btn-action-icon" style="background:#25D366; color:#fff; border-color:#25D366;">
+                  Message
+                </a>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderOrders() {
+        const tbody = document.getElementById('orders-table-body');
+        if (!tbody) return;
+
+        const term = (document.getElementById('search-orders')?.value || '').toLowerCase();
+        const filtered = orders.filter(o => o.customerName.toLowerCase().includes(term) || o.id.toLowerCase().includes(term));
+
+        tbody.innerHTML = filtered.map(o => `
+          <tr>
+            <td><strong style="color:var(--cherry-800);">${o.id}</strong></td>
+            <td><strong>${o.customerName}</strong></td>
+            <td><span style="background:var(--blush-100); border:1px solid var(--blush-300); color:var(--cherry-800); font-weight:700; padding:2px 8px; border-radius:99px; font-size:0.75rem;">${o.bundle}</span></td>
+            <td style="font-size:0.85rem; color:var(--muted-text);">${o.items}</td>
+            <td><strong style="color:var(--cherry-800); font-size:1rem;">₹${o.amount}</strong></td>
+            <td>${o.date}</td>
+            <td><span class="status-badge-pill ${getStatusClass(o.status)}">${o.status}</span></td>
+            <td>
+              <button class="btn-action-icon" onclick="showToast('Order details verified!')">Details</button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      // Search & Filter event listeners
+      document.getElementById('search-appts')?.addEventListener('input', renderAppointments);
+      document.getElementById('filter-appt-status')?.addEventListener('change', renderAppointments);
+      document.getElementById('search-customers')?.addEventListener('input', renderCustomers);
+      document.getElementById('search-orders')?.addEventListener('input', renderOrders);
+
+      // Status dropdown change in table
+      document.addEventListener('change', (e) => {
+        if (e.target.classList.contains('status-dropdown')) {
+          const apptId = e.target.dataset.id;
+          const newStatus = e.target.value;
+          const appt = appointments.find(a => a.id === apptId);
+          if (appt) {
+            appt.status = newStatus;
+            safeStore.set('tinted_tipss_appointments', appointments);
+            showToast(`Updated ${apptId} to ${newStatus}! ✨`);
+            renderAppointments();
+            renderKPIs();
+          }
+        }
+      });
+
+      // Delete Appointment
+      document.addEventListener('click', (e) => {
+        const delBtn = e.target.closest('.btn-del-appt');
+        if (delBtn) {
+          const apptId = delBtn.dataset.id;
+          if (confirm(`Remove appointment ${apptId}?`)) {
+            appointments = appointments.filter(a => a.id !== apptId);
+            safeStore.set('tinted_tipss_appointments', appointments);
+            showToast(`Appointment ${apptId} removed`);
+            renderAppointments();
+            renderKPIs();
+          }
+        }
+      });
+
+      // Open Modal Triggers
+      document.getElementById('btn-add-appt-modal')?.addEventListener('click', () => {
+        document.getElementById('modal-add-appt').classList.add('open');
+      });
+      document.getElementById('btn-add-customer-modal')?.addEventListener('click', () => {
+        document.getElementById('modal-add-cust').classList.add('open');
+      });
+
+      // Save New Appointment
+      document.getElementById('btn-save-new-appt')?.addEventListener('click', () => {
+        const name = document.getElementById('new-appt-name').value.trim();
+        const phone = document.getElementById('new-appt-phone').value.trim();
+        const service = document.getElementById('new-appt-service').value;
+        const status = document.getElementById('new-appt-status').value;
+        const date = document.getElementById('new-appt-date').value || 'Flexible';
+        const time = document.getElementById('new-appt-time').value;
+        const shape = document.getElementById('new-appt-shape').value;
+        const length = document.getElementById('new-appt-length').value;
+
+        if (!name || !phone) {
+          showToast('Please enter client name and phone!');
+          return;
+        }
+
+        const newAppt = {
+          id: 'APT-' + Math.floor(1000 + Math.random() * 9000),
+          clientName: name,
+          phone: phone,
+          service: service,
+          date: date,
+          time: time,
+          shape: shape,
+          length: length,
+          status: status,
+          createdAt: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+        };
+
+        appointments.unshift(newAppt);
+        safeStore.set('tinted_tipss_appointments', appointments);
+        document.getElementById('modal-add-appt').classList.remove('open');
+        showToast(`Appointment created for ${name}! 🎀`);
+        renderAppointments();
+        renderKPIs();
+      });
+
+      // Save New Customer
+      document.getElementById('btn-save-new-cust')?.addEventListener('click', () => {
+        const name = document.getElementById('new-cust-name').value.trim();
+        const phone = document.getElementById('new-cust-phone').value.trim();
+        const location = document.getElementById('new-cust-location').value.trim() || 'Mumbai';
+        const sizing = document.getElementById('new-cust-sizing').value;
+
+        if (!name || !phone) {
+          showToast('Please enter client name and phone!');
+          return;
+        }
+
+        const newCust = {
+          id: 'CUST-' + Math.floor(100 + Math.random() * 900),
+          name: name,
+          phone: phone,
+          location: location,
+          sizing: sizing,
+          appointmentsCount: 0,
+          ordersCount: 0,
+          joinedDate: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+        };
+
+        customers.unshift(newCust);
+        safeStore.set('tinted_tipss_customers', customers);
+        document.getElementById('modal-add-cust').classList.remove('open');
+        showToast(`Client ${name} registered successfully! 👥`);
+        renderCustomers();
+        renderKPIs();
+      });
+
+      // Toast Helper
+      window.showToast = function(msg) {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const toast = document.createElement('div');
+        toast.className = 'toast-pill';
+        toast.innerHTML = `<span>🎀</span><span>${msg}</span>`;
+        container.appendChild(toast);
+        requestAnimationFrame(() => toast.classList.add('show'));
+        setTimeout(() => {
+          toast.classList.remove('show');
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      };
+    })();
+  </script>
+</body>
+</html>
