@@ -376,6 +376,14 @@ const FAQS = [
   {
     question: "Do you offer custom designs from Pinterest / Instagram inspo?",
     answer: "Yes! Krupa loves bespoke commissions. Use our booking form or DM us on WhatsApp/Instagram with your reference photo. Krupa will guide you through shape, length, and confirm your order."
+  },
+  {
+    question: "How long does making, dispatch and delivery take?",
+    answer: "Every press-on set is handmade to order within 1 day. We dispatch within 2 working days. Pan-India shipping is \u20b980 and free on orders of \u20b91,000 or more. We confirm the delivery estimate on WhatsApp before payment."
+  },
+  {
+    question: "What if my set arrives damaged or incorrect?",
+    answer: "Please message us on WhatsApp within 48 hours of delivery with clear photos or an unboxing video. If we sent a damaged, wrong-design or wrong-size set, we will repair or replace it. For hygiene reasons, used or worn sets and custom sets made to your measurements cannot be exchanged for a change of mind."
   }
 ];
 

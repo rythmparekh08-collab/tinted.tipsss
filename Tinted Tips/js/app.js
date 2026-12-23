@@ -199,7 +199,7 @@
           </div>
           <div class="service-meta-row">
             <span>⏱ ${s.duration}</span>
-            <span>📍 Bandra West Atelier</span>
+            <span>📍 Kandivali West Atelier</span>
             ${s.popular ? '<span style="background:var(--blush-200); padding:2px 8px; border-radius:99px; color:var(--cherry-800)">Most Requested</span>' : ''}
           </div>
           <p class="service-desc">${s.description}</p>
