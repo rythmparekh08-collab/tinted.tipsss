@@ -424,7 +424,7 @@
           checkoutWaBtn.style.display = 'inline-flex';
           const lines = this.cart.map(i => `• ${i.name} (${i.shape}, ${i.length}, Size: ${i.size}) x${i.quantity}`).join('%0A');
           const waMsg = `Hi Krupa! 🎀 I'd like to place an order from Tinted Tipss:%0A%0A${lines}%0A%0APairs Count: ${totalQuantity}%0ABundle Offer: ${encodeURIComponent(bundle.label)}%0ATotal Amount: ₹${total}%0A%0APlease confirm UPI details! ✨`;
-          checkoutWaBtn.href = `https://wa.me/919876543210?text=${waMsg}`;
+          checkoutWaBtn.href = `https://wa.me/918097306523?text=${waMsg}`;
 
           // Also record order into admin store for Krupa's portal
           this.recordCustomerOrder(totalQuantity, bundle.finalTotal, lines);
@@ -801,7 +801,7 @@
           + `(Sending my reference picture right now!)`;
       }
 
-      const waUrl = `https://wa.me/919876543210?text=${message}`;
+      const waUrl = `https://wa.me/918097306523?text=${message}`;
       window.open(waUrl, '_blank');
       this.showToast('Appointment recorded & opening WhatsApp! 💌');
     }
